@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lulucecitas ✨ | Luces Solares y Decoración Navideña - Talca</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo-circle">✨</div>
+        <div>
+          <span class="brand-name">Lulucecitas</span>
+          <span class="brand-sub">@lulucecitas_ · Talca</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="btn-admin-open" class="btn btn-outline" title="Panel de edición para las dueñas">
+          ⚙️ Modo Dueñas
+        </button>
+        <button id="btn-cart-open" class="btn btn-primary">
+          🛒 Carrito <span id="cart-badge" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="pill">📍 Alto Pangue, San Rafael, Talca · Entregas en Talca Centro y Delivery 🚗</span>
+      <h1>Ilumina tus espacios con <span>Lulucecitas</span></h1>
+      <p>
+        Luces solares, guirnaldas, cascadas, colgantes y decoración navideña. 
+        Arma tu pedido en el carrito y coordina tu entrega directo por WhatsApp o Gmail.
+      </p>
+      <div class="category-tabs" id="category-tabs">
+        <button class="tab active" data-cat="todas">Todas</button>
+        <button class="tab" data-cat="alfombras">Alfombras / Limpiapiés</button>
+        <button class="tab" data-cat="ampolletas">Luces Ampolletas</button>
+        <button class="tab" data-cat="guirnaldas">Guirnaldas Solares</button>
+        <button class="tab" data-cat="cascadas">Cascadas y Cortinas</button>
+        <button class="tab" data-cat="colgantes">Colgantes y Navidad</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO PRINCIPAL -->
+  <main class="container main-catalog" id="catalog-container">
+    <!-- Se renderiza dinámicamente desde app.js -->
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Lulucecitas 🌈</strong> · @lulucecitas_</p>
+      <p>Alto Pangue, San Rafael, Talca · Entregas en Talca Centro y delivery</p>
+    </div>
+  </footer>
+
+  <!-- DRAWER CARRITO DE COMPRAS -->
+  <div id="cart-overlay" class="overlay hidden"></div>
+  <aside id="cart-drawer" class="drawer hidden">
+    <div class="drawer-header">
+      <h2>Tu Pedido 🛒</h2>
+      <button id="btn-cart-close" class="btn-icon">✕</button>
+    </div>
+
+    <div id="cart-items" class="drawer-body">
+      <!-- Items del carrito -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="checkout-form">
+        <label>
+          Tu Nombre:
+          <input type="text" id="client-name" placeholder="Ej: Camila Rojas" />
+        </label>
+        <label>
+          Modalidad de entrega:
+          <select id="delivery-method">
+            <option value="Entrega en Talca Centro">Entrega en Talca Centro</option>
+            <option value="Retiro en Alto Pangue, San Rafael">Retiro en Alto Pangue, San Rafael</option>
+            <option value="Delivery en Talca (coordinar valor)">Delivery en Talca (coordinar valor)</option>
+          </select>
+        </label>
+        <label>
+          Nota adicional (opcional):
+          <input type="text" id="client-note" placeholder="Ej: Horario de entrega, dirección..." />
+        </label>
+      </div>
+
+      <div class="total-row">
+        <span>Total estimado:</span>
+        <strong id="cart-total">$0</strong>
+      </div>
+
+      <div class="checkout-buttons">
+        <button id="btn-send-wa" class="btn btn-whatsapp">
+          💬 Pedir por WhatsApp
+        </button>
+        <button id="btn-send-gmail" class="btn btn-gmail">
+          ✉️ Enviar por Gmail
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL ADMIN (MODO DUEÑAS) -->
+  <div id="admin-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="drawer-header">
+        <h2>Panel de Stock y Tienda ⚙️</h2>
+        <button id="btn-admin-close" class="btn-icon">✕</button>
+      </div>
+
+      <!-- Pantalla de PIN -->
+      <div id="admin-login-box" class="admin-login">
+        <p>Ingresa el PIN de administradora para editar stock, precios y contactos.</p>
+        <input type="password" id="admin-pin-input" placeholder="PIN (por defecto: 1234)" maxlength="6" />
+        <button id="btn-admin-login" class="btn btn-primary">Ingresar</button>
+        <p id="admin-pin-error" class="error-text hidden">PIN incorrecto</p>
+      </div>
+
+      <!-- Panel desbloqueado -->
+      <div id="admin-panel-box" class="hidden">
+        <div class="config-grid">
+          <label>
+            WhatsApp Tienda (con 569...):
+            <input type="text" id="cfg-whatsapp" placeholder="56912345678" />
+          </label>
+          <label>
+            Correo Gmail Tienda:
+            <input type="email" id="cfg-gmail" placeholder="lulucecitas.talca@gmail.com" />
+          </label>
+          <label>
+            Nuevo PIN Admin:
+            <input type="text" id="cfg-pin" placeholder="1234" />
+          </label>
+          <label>
+            URL CSV Google Sheets (opcional):
+            <input type="url" id="cfg-sheet-url" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv" />
+          </label>
+        </div>
+
+        <div class="admin-toolbar">
+          <button id="btn-sync-sheet" class="btn btn-outline">🔄 Cargar desde Google Sheets</button>
+          <button id="btn-download-csv" class="btn btn-outline">📥 Descargar Plantilla CSV</button>
+          <button id="btn-reset-demo" class="btn btn-outline">↺ Restaurar Valores Base</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="stock-table">
+            <thead>
+              <tr>
+                <th>Sección</th>
+                <th>Producto / Variante</th>
+                <th>Precio ($)</th>
+                <th>Stock</th>
+                <th>Ruta Imagen (img/...)</th>
+              </tr>
+            </thead>
+            <tbody id="admin-stock-tbody">
+              <!-- Filas editables -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-save-admin" class="btn btn-primary">💾 Guardar Cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICACIÓN -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
